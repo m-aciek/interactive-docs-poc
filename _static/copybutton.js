@@ -27,33 +27,20 @@ const loadCopyButton = () => {
     const button = document.createElement("button")
     button.classList.add("copybutton")
     button.type = "button"
-    button.innerText = _("Copy")
-    button.title = _("Copy to clipboard")
+    button.innerText = _("Run")
+    button.title = _("Run code in console")
 
     const makeOnButtonClick = () => {
-        let timeout = null
         // define the behavior of the button when it's clicked
         return async event => {
-            // check if the clipboard is available
-            if (!navigator.clipboard || !navigator.clipboard.writeText) {
-                return;
-            }
-
-            clearTimeout(timeout)
             const buttonEl = event.currentTarget
             const codeEl = buttonEl.nextElementSibling
-
+            const myterm = document.querySelector("#console");
             try {
-                await navigator.clipboard.writeText(getCopyableText(codeEl))
+                await myterm.process(getCopyableText(codeEl));
             } catch (e) {
                 console.error(e.message)
-                return
             }
-
-            buttonEl.innerText = _("Copied!")
-            timeout = setTimeout(() => {
-                buttonEl.innerText = _("Copy")
-            }, 1500)
         }
     }
 
