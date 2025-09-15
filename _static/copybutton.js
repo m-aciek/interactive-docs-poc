@@ -37,10 +37,10 @@ const loadCopyButton = () => {
             const codeEl = buttonEl.nextElementSibling
             const myterm = document.querySelector("#console");
             let code = getCopyableText(codeEl);
-            for (const line of code.split('\n\n')) {
+            for (const line of code.split('\n')) {
                 try {
-                    await myterm.process(line);
-                    await new Promise(r => setTimeout(r, 10));
+                    await myterm.process(line.trim('\n'));
+                    await new Promise(r => setTimeout(r, 1));
                 } catch (e) {
                     console.error(e.message)
                 }
