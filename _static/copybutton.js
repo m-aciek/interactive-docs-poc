@@ -36,10 +36,14 @@ const loadCopyButton = () => {
             const buttonEl = event.currentTarget
             const codeEl = buttonEl.nextElementSibling
             const myterm = document.querySelector("#console");
-            try {
-                await myterm.process(getCopyableText(codeEl));
-            } catch (e) {
-                console.error(e.message)
+            let code = getCopyableText(codeEl);
+            for (const line of code.split('\n\n')) {
+                try {
+                    await myterm.process(line);
+                    await new Promise(r => setTimeout(r, 10));
+                } catch (e) {
+                    console.error(e.message)
+                }
             }
         }
     }
