@@ -1,6 +1,6 @@
-// Extract copyable text from the code block ignoring the
+// Extract runnable text from the code block ignoring the
 // prompts and output.
-function getCopyableText(rootElement) {
+function getRunnableText(rootElement) {
     rootElement = rootElement.cloneNode(true)
     // tracebacks (.gt) contain bare text elements that
     // need to be removed
@@ -36,7 +36,7 @@ const loadCopyButton = () => {
             const buttonEl = event.currentTarget
             const codeEl = buttonEl.nextElementSibling
             const myterm = document.querySelector("#console");
-            let code = getCopyableText(codeEl);
+            let code = getRunnableText(codeEl);
             for (const line of code.split('\n')) {
                 try {
                     await myterm.process(line.trim('\n'));
