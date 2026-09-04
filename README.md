@@ -1,11 +1,11 @@
 Proof of concept for interactive console embedded in HTML build of Python documentation.
 
-PyScript console is added at bottom right of one of tutorial pages.
+Pyodide console is added at bottom right of one of tutorial pages.
 
-Copy button functionality is amended to copy code to the PyScript console.
+Copy button functionality is amended to run code in the Pyodide console.
 
-Custom headers (hence server script) [are required](https://docs.pyscript.net/2026.7.3/user-guide/workers/#http-headers)
-for console to work.
+Custom cross-origin isolation headers (hence the server script) are required
+for the worker-backed console and its synchronous input channel.
 
 How to run
 ==========

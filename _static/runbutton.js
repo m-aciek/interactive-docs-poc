@@ -23,34 +23,6 @@ function getRunnableText(rootElement) {
     return rootElement.innerText.trim()
 }
 
-function getTerminalCursorRow(terminal) {
-    const buffer = terminal.buffer.active
-    return buffer.baseY + buffer.cursorY
-}
-
-function waitForPrompt(terminal, previousRow) {
-    return new Promise(resolve => {
-        let listener
-        const checkPrompt = () => {
-            const buffer = terminal.buffer.active
-            const row = getTerminalCursorRow(terminal)
-            const bufferLine = buffer.getLine(row)
-            const line = bufferLine ? bufferLine.translateToString(false) : ""
-            if (
-                row > previousRow &&
-                (line.startsWith(">>> ") || line.startsWith("... "))
-            ) {
-                if (listener) {
-                    listener.dispose()
-                }
-                resolve()
-            }
-        }
-        listener = terminal.onWriteParsed(checkPrompt)
-        checkPrompt()
-    })
-}
-
 const loadCopyButton = () => {
     const button = document.createElement("button")
     button.classList.add("copybutton")
@@ -66,17 +38,7 @@ const loadCopyButton = () => {
             const myterm = document.querySelector("#console");
             const code = getRunnableText(codeEl);
             try {
-                const terminal = myterm.terminal
-                await waitForPrompt(terminal, -1)
-                // The final blank line terminates compound statements in the REPL.
-                for (const line of [...code.split("\n"), ""]) {
-                    const previousRow = getTerminalCursorRow(terminal)
-                    if (line) {
-                        terminal.paste(line)
-                    }
-                    terminal.input("\r")
-                    await waitForPrompt(terminal, previousRow)
-                }
+                await myterm.process(code)
             } catch (e) {
                 console.error(e.message)
             }
